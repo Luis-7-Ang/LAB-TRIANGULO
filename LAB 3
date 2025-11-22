@@ -1,0 +1,28 @@
+import math
+
+class Point:
+    def __init__(self, x=0.0, y=0.0):
+        self.__x = x
+        self.__y = y
+
+    # Método para obtener la distancia a otro punto
+    def distance_from_point(self, other_point):
+        return math.sqrt((self.__x - other_point.__x)**2 +
+                         (self.__y - other_point.__y)**2)
+
+
+class Triangle:
+    def __init__(self, vertice1, vertice2, vertice3):
+        # Guardamos los puntos en una lista privada
+        self.__vertices = [vertice1, vertice2, vertice3]
+
+    def perimeter(self):
+        # Calculamos las distancias entre cada par de puntos
+        a = self.__vertices[0].distance_from_point(self.__vertices[1])
+        b = self.__vertices[1].distance_from_point(self.__vertices[2])
+        c = self.__vertices[2].distance_from_point(self.__vertices[0])
+        return a + b + c
+
+
+triangle = Triangle(Point(0, 0), Point(1, 0), Point(0, 1))
+print(triangle.perimeter())
